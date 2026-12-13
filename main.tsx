@@ -40,8 +40,14 @@ function CuriousFooter() {
   return (
     <>
       <Feed pixels={8} />
-      <QRCode value={new URL("/help", window.location.origin).href} align="center" />
-      <Text fontSize={14} align="center">For the curious</Text>
+      <QRCode
+        value={new URL("/help", window.location.origin).href} 
+        moduleSize={6}
+        errorCorrection="Q"
+        quietZone={6}
+        align="center"
+      />
+      <Text fontSize={16} align="center">For the curious</Text>
       <Feed pixels={8} />
     </>
   );
