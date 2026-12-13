@@ -1,0 +1,3 @@
+# Serve the React app for direct visits, refreshes and QR scans of /help.
+/help /index.html 200
+/help/ /index.html 200
