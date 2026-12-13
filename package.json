@@ -1,0 +1,54 @@
+{
+  "name": "xmas-phomemo-label-printer",
+  "version": "0.1.1",
+  "description": "Xmas labelprinting for Phomemo; initially tested with M02",
+  "type": "module",
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "dev": "vite --config vite.config.ts",
+    "build": "vite build --config vite.config.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "peerDependencies": {
+    "react": "^18.3.1"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@types/react": "18.3.28",
+    "@types/react-dom": "18.3.7",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "react-reconciler": "0.29.2",
+    "typescript": "5.9.3",
+    "vite": "6.4.6"
+  },
+  "license": "MIT",
+  "author": "Jeff Parker",
+  "keywords": [
+    "react",
+    "phomemo",
+    "thermal-printer",
+    "bluetooth",
+    "web-bluetooth",
+    "printing",
+    "receipt",
+    "M02"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/drffej/react-phomemo-printer.git"
+  },
+  "homepage": "https://github.com/drffej/react-phomemo-printer#readme",
+  "bugs": {
+    "url": "https://github.com/drffej/react-phomemo-printer/issues"
+  },
+  "dependencies": {
+    "react-phomemo-printer": "^0.1.1"
+  }
+}

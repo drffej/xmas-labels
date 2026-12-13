@@ -1,0 +1,8 @@
+node_modules/
+dist/
+playwright-report/
+test-results/
+examples/rowing-results/dist/
+examples/receipt/dist/
+*.tgz
+ai/
