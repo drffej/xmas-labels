@@ -23,6 +23,7 @@ import {
   frameLabel,
 } from "./artwork";
 import "./style.css";
+import SantaHelperPage from "./NotFound";
 // No chooser or browser Bluetooth access occurs during construction.
 const printer = createWebBluetoothPrinter({ profile: profiles.m02 });
 
@@ -34,6 +35,16 @@ interface LabelSettings {
   behaviour: Behaviour;
   inspector: string;
   message: string;
+}
+function CuriousFooter() {
+  return (
+    <>
+      <Feed pixels={8} />
+      <QRCode value={new URL("/help", window.location.origin).href} align="center" />
+      <Text fontSize={14} align="center">For the curious</Text>
+      <Feed pixels={8} />
+    </>
+  );
 }
 function ChristmasLabel({
   settings,
@@ -51,6 +62,7 @@ function ChristmasLabel({
           height={artwork.height}
           mode="threshold"
         />
+        <CuriousFooter />
       </PrintDocument>
     );
   }
@@ -100,6 +112,7 @@ function ChristmasLabel({
           align="center"
           mode="threshold"
         />
+        <CuriousFooter />
         <Feed pixels={10} />
       </PrintDocument>
     );
@@ -164,7 +177,7 @@ function ChristmasLabel({
         </Text>
       )}
       <Line marginTop={12} marginBottom={8} />
-      <QRCode value="https://www.phomemo.com"  align="center" />
+      <CuriousFooter />
       <Text bold fontSize={18} align="center">
         ★ NORTH POLE POST OFFICE ★
       </Text>
@@ -272,6 +285,7 @@ function App() {
       <header>
         <p className="eyebrow">Independent Phomemo printing example</p>
         <h1>North Pole label workshop</h1>
+        <p><a href="/help">Preview the curious recipient’s QR surprise.</a></p>
         <p>
           Personalise a Christmas gift tag, preview the exact black-and-white
           artwork, then print on your M02.
@@ -504,7 +518,7 @@ function App() {
 createRoot(document.getElementById("root")!).render(
   <React.StrictMode>
     <PrinterProvider printer={printer}>
-      <App />
+      {window.location.pathname.replace(/\/$/, "") === "/help" ? <SantaHelperPage /> : <App />}
     </PrinterProvider>
   </React.StrictMode>,
 );
