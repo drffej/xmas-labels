@@ -204,6 +204,16 @@ async function renderLabel(
 }
 function App() {
   const state = usePrinter();
+  const bluetooth = (
+    navigator as Navigator & {
+      bluetooth?: { requestDevice?: unknown };
+    }
+  ).bluetooth;
+  const bluetoothError = !window.isSecureContext
+    ? "Web Bluetooth requires a secure connection. Open this app over HTTPS or on localhost to connect a printer."
+    : typeof bluetooth?.requestDevice !== "function"
+      ? "Web Bluetooth is not supported in this browser. Open this app in a browser with Web Bluetooth support to connect and print. You can still edit and preview labels here."
+      : "";
   const [settings, setSettings] = useState<LabelSettings>({
     template: "delivery",
     recipient: "Sophie",
@@ -269,19 +279,24 @@ function App() {
       </header>
       <section className="connection">
         <h2>Printer</h2>
+        {bluetoothError && (
+          <p role="alert" className="error">
+            {bluetoothError}
+          </p>
+        )}
         <p role="status">
           {state.profile.displayName} · {state.connection} · {state.operation}
           {state.deviceName ? ` · ${state.deviceName}` : ""}
         </p>
         <div className="buttons">
           <button
-            disabled={busy || state.connection === "connected"}
+            disabled={!!bluetoothError || busy || state.connection === "connected"}
             onClick={() => action(state.connect)}
           >
             Connect
           </button>
           <button
-            disabled={busy}
+            disabled={!!bluetoothError || busy}
             onClick={() => action(state.chooseAnotherPrinter)}
           >
             Choose another printer
@@ -293,7 +308,7 @@ function App() {
             Disconnect
           </button>
           <button
-            disabled={busy || state.connection !== "connected"}
+            disabled={!!bluetoothError || busy || state.connection !== "connected"}
             onClick={() => action(state.refreshStatus)}
           >
             Refresh status
@@ -454,7 +469,7 @@ function App() {
           <button
             className="primary"
             disabled={
-              busy || rendering || !rendered || state.connection !== "connected"
+              !!bluetoothError || busy || rendering || !rendered || state.connection !== "connected"
             }
             onClick={() => rendered && action(() => state.print(rendered))}
           >
